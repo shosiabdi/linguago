@@ -1,0 +1,28 @@
+workflows:
+  flutter-translator-app:
+    name: Flutter Translator App Build
+    max_build_duration: 60
+    environment:
+      flutter: stable
+      xcode: latest
+      cocoapods: default
+      vars:
+        TRANSLATOR_API_KEY: "ADD_YOUR_API_KEY_HERE"
+    scripts:
+      - name: Get Flutter dependencies
+        script: flutter pub get
+      - name: Build Android APK
+        script: flutter build apk --release
+      - name: Build Android App Bundle
+        script: flutter build appbundle --release
+      - name: Build iOS
+        script: |
+          flutter build ios --release --no-codesign
+    artifacts:
+      - build/app/outputs/flutter-apk/app-release.apk
+      - build/app/outputs/bundle/release/app-release.aab
+      - build/ios/iphoneos/*.ipa
+    publishing:
+      email:
+        recipients:
+          - your-email@example.com
